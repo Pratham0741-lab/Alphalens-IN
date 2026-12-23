@@ -1,0 +1,69 @@
+# Fixed list of experiments for Steps 4-7. Written after Step 3 and before any of these was run.
+written_on: 2026-12-22
+status: approved on 2026-12-22        # run scripts refuse to start if this file changes after the first run
+
+frozen:
+  dataset: the 392 visible results from Step 1b. Nothing is added or removed, whatever Step 4 can read
+  test_years: [2014, 2025]
+  training: only trades and days that ended at least 20 trading days before the test year, retrained yearly
+  trade: next US open after the results day, hold 20 trading days, slippage 1x 2x 3x
+  buy_rule: buy when the forecast is above the middle training forecast      # as in Step 3
+  baseline: the Step 3 ridge model on six results numbers, unchanged
+  seeds: [0, 1, 2]                  # models with random starts are averaged over these; counts as one experiment
+
+judging:
+  win: 99% range above zero at 1x slippage     # 99%, not 95%, because there are six experiments
+  range: whole calendar quarters redrawn together, 5000 times
+  no_second_chance: no new inputs, prompts, settings or date ranges after a result is seen
+  failed_run: a crash or a bug is fixed and rerun, logged with the reason; a bad result is not a reason to rerun
+
+step4_pdfs:                         # a reading test, no returns involved
+  test_set: 70 results tables from our SEC filings, 10 per company, picked at random with seed 4 and turned into scanned-looking pages
+  companies: Infosys, Wipro, HDFC Bank, ICICI Bank, Dr Reddy's, Tata Motors, Vedanta with Sterlite
+  numbers: income, profit before tax, tax, net profit, for this quarter and the same quarter last year, where printed
+  truth: the numbers printed in the filing's own text
+  checks: income minus expenses against profit before tax and exceptional items; banks use their own lines
+  pass: at least 98% of the numbers right, and every number that fails a check flagged and not used
+  if_failed: report it; Steps 5-7 do not depend on it
+
+step5_text:
+  text: prose of SEC filings accepted between the day before the results and the US open of the trade, first 4000 words
+  hidden: company, people and product names, places, dates and years are replaced before any model reads it
+  events: test results with at least 150 words, compared on those same results only
+  experiments:
+    T1: {adds: finbert, score: average of positive minus negative over all sentences}
+    T2: {adds: qwen, score: average of five answers from -2 to 2, model: qwen3 8b 4-bit, temperature: 0}
+    T3: {adds: finbert and qwen}
+  qwen_questions: [outlook, demand, costs and margins, one-off items, tone about the next quarter]
+  quote_rule: an answer counts only if its quote is found word for word in the text; otherwise it is missing
+  win_against: baseline ridge, on the same results
+  safety_checks:
+    - Qwen is asked to name the company on 50 hidden texts, and the share it gets right is reported
+    - 30 random answers and quotes are read by hand
+    - results are shown separately before and after each model became public (FinBERT 2020-01-01, Qwen3 2025-04-29)
+
+step6_charts:
+  picture: 60 days of candles and volume, up to the last close before the trade, no names, dates or price labels
+  training_pictures: every 5th day of all seven share histories, because results days alone are too few
+  target: return over the next 20 trading days minus EPI
+  experiments:
+    C1: {model: ResNet-18 started from ImageNet weights, epochs: at most 10, chosen on the last training year}
+    C2: {model: small decision trees on the same 60 days as numbers, trees: 200, leaves: 15, rate: 0.03}
+  win_against: C1 must beat C2 and must beat buying after every result
+
+step7_volatility:
+  target: size of daily moves over the next 20 trading days
+  experiments:
+    V1: {model: PatchTST on 252 days of daily moves and ranges, against: HAR on the last 1, 5 and 22 days}
+  score: QLIKE error on every 20th day of the test years, all seven shares and EPI
+  win_against: PatchTST replaces HAR only if its error is lower with the 99% range clear of zero
+
+step8_later:                        # for information; Step 8 gets its own lock and approval
+  order: [results numbers, text, charts, volatility for trade size]
+  only_winners_are_added: true
+  if_nothing_wins: the Step 3 ridge model alone gets the one hidden test
+
+count:
+  before: 4
+  added: 6                          # T1 T2 T3 C1 C2 V1. Step 4 is a reading test, not an experiment on returns
+  total: 10

@@ -1,0 +1,14 @@
+# Exact dates our companies joined and left the Nifty 50 ("from" included, "to" excluded).
+# Source: the cited list of replacements at https://en.wikipedia.org/wiki/NIFTY_50, read 2026-12-22.
+# Its references are NSE press releases. Checked against 216 dated member lists by tests/test_index.py.
+# known_to: no change to these companies is listed after this day.
+known_to: 2026-11-14
+members:
+  INFY: [[2008-01-01, null]]
+  HDFCBANK: [[2008-01-01, null]]
+  ICICIBANK: [[2008-01-01, null]]
+  TATAMOTORS: [[2008-01-01, 2025-10-01]]     # split in two in October 2025; no SEC filings by then
+  WIPRO: [[2008-01-01, 2013-04-01], [2013-09-27, 2026-09-30]]
+  DRREDDY: [[2008-01-01, 2008-09-10], [2010-10-01, null]]
+  STER: [[2008-01-01, 2012-09-28]]
+  VEDL: [[2013-09-27, 2016-04-01], [2017-05-26, 2020-07-31]]   # as Sesa Goa before the rename

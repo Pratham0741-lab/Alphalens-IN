@@ -1,0 +1,19 @@
+[server]
+address = "localhost"       # only this computer can open the app. Remove this line to host it online
+maxUploadSize = 20
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[runner]
+magicEnabled = false
+
+[theme.light]
+primaryColor = "#257de0"
+
+[theme.dark]
+primaryColor = "#338ced"

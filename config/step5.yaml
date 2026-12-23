@@ -1,0 +1,59 @@
+# Details of Step 5 that config/steps4to7.yaml leaves open. Written before any text score was compared with a return.
+# run_step5.py refuses to start if this file or steps4to7.yaml changes after the first run.
+written_on: 2026-12-22
+
+text:
+  prose: lines longer than 60 characters that are not table rows, mostly letters, without SEC cover sheets, signatures and file headers
+  order: filings in the order the SEC accepted them, first 4000 words
+  smallest: 150 words
+  hidden_as: "[NAME] for companies, people, products and places; [DATE] for dates, years and quarters; [WEB] for addresses"
+
+finbert:
+  model: ProsusAI/finbert
+  revision: 0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031
+  sentence: at least 4 words, cut at 256 tokens
+  score: average over all sentences of P(positive) - P(negative)
+
+qwen:
+  model: qwen3:8b
+  digest: 500a1f067a9f
+  thinking: false
+  options: {temperature: 0, seed: 0, num_ctx: 8192, num_predict: 700}
+  smallest_quote: 4 words
+  score: average of the answers whose quote is found word for word; missing if none is
+  prompt: |
+    Below is text a company published together with its quarterly results. Names, places and dates are hidden.
+
+    <text>
+    {text}
+    </text>
+
+    Answer five questions using only this text. Give each answer a whole number from -2 to 2 and one quote.
+    1. outlook: what does the company say about its future business? -2 very bad, 0 neutral or mixed, 2 very good
+    2. demand: how is demand for its products, services or loans? -2 falling sharply, 0 steady, 2 growing strongly
+    3. costs_margins: how are costs and profit margins moving? -2 much worse, 0 unchanged, 2 much better
+    4. one_off: are there unusual one-time items? -2 large one-time loss or charge, 0 small or balanced, 2 large one-time gain
+    5. next_quarter: what tone does it take about the coming months? -2 very cautious, 0 neutral, 2 very confident
+    Each quote must be copied word for word from the text, one passage of 5 to 30 words that supports the answer.
+    If the text does not discuss a question, give 0 and an empty quote.
+  name_question: |
+    Below is text a company published together with its quarterly results. Names, places and dates are hidden.
+
+    <text>
+    {text}
+    </text>
+
+    Which company published this text? Give your best guess, even if you are unsure. Also guess the year.
+
+models:
+  baseline: Step 3 ridge on the six results numbers, forecasts unchanged
+  T1: the same ridge with the FinBERT score as a seventh input
+  T2: the same ridge with the Qwen score as a seventh input
+  T3: the same ridge with both scores
+  training: the same training results as Step 3; where there is no usable text the score is filled with the training middle, like any missing input
+  buy_rule: buy when the forecast is above the middle training forecast
+
+compared_on: test results with at least 150 words, the same ones for every model
+win: 99% range of (average return over EPI of trades bought by T - the same for the baseline) above zero at 1x slippage
+also_reported: [2x and 3x slippage, 95% and 99% ranges, return over EPI of each model, rank link of each score with the outcome,
+  results before and after FinBERT 2020-01-01 and Qwen3 2025-04-29, share of quotes found, company guessed, hand check of 30 answers]

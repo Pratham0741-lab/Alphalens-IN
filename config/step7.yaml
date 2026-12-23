@@ -1,0 +1,35 @@
+# Details of Step 7 that config/steps4to7.yaml leaves open. Written before either model saw a real price.
+# train.py and run_step7.py refuse to start if this file or steps4to7.yaml changes after the first real training.
+written_on: 2026-12-22
+
+daily:                     # splits and dividends taken out
+  move: log of today's close over yesterday's close
+  range: log of the day's high over its low
+  size: (log of today's open over yesterday's close) squared + range squared / (4 ln 2)     # the usual estimate of a day's variance
+
+target: average squared move of the next 20 trading days, starting with the day of the trade; forecasts use closes up to the day before
+score: QLIKE = actual / forecast - log(actual / forecast) - 1, on that average
+
+shares: [HDB, IBN, INFY, RDY, TTM, VEDL, WIT, EPI]
+training_days: every trading day with 252 days before it, all eight together, the same for both models
+test_days: every 20th trading day of the common calendar, 2014 to 2025, so no two 20-day periods of a share overlap
+gap_days: 20
+horizon: 20
+
+HAR:
+  inputs: logs of the average daily size over the last 1, 5 and 22 days
+  model: log of the forecast is a straight-line function of the three, one line for all eight, fitted directly on QLIKE
+
+PatchTST:
+  inputs: 252 days of moves and of log ranges, both scaled with training numbers only; no scaling per window, so the level stays visible
+  network: {patch_length: 16, patch_stride: 8, d_model: 64, num_attention_heads: 4, num_hidden_layers: 3, ffn_dim: 128, dropout: 0.2}
+  output: log of the forecast, trained directly on QLIKE
+  optimiser: {name: AdamW, rate: 0.0003, weight_decay: 0.01, largest_step: 1.0}
+  batch: 256
+  most_epochs: 10
+  epochs: as in Step 6, chosen on the last 252 training days, then trained again on all training days
+  seeds: [0, 1, 2]                   # their forecasts are averaged
+
+win: the 99% range of (HAR error - PatchTST error) is above zero, whole calendar quarters redrawn together, 5000 times
+also_reported: [95% range, error by share and by year, share of days PatchTST is closer, chosen epochs,
+  the error of simply expecting the last 22 days again, as description only]

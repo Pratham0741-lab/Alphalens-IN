@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphalens-in"
+version = "0.1.0"
+description = "Tests whether share prices of Indian companies drift after quarterly results, and whether any profit survives costs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pandas", "pyarrow", "pydantic", "PyYAML", "numpy", "scikit-learn", "lightgbm", "psutil", "pypdfium2", "streamlit"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

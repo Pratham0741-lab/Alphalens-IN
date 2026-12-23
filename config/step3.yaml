@@ -1,0 +1,38 @@
+# Step 3 tests, written before any of them was run. The run script refuses to start if this file
+# changes after the first run.
+written_on: 2026-12-22
+
+inputs:                    # from the results announcement itself and the company's earlier announcements
+  income_growth: income now / same quarter last year, as a log
+  profit_change: (net profit - same quarter last year) / last year's income
+  pretax_change: (profit before tax - same quarter last year) / last year's income
+  surprise: (net profit - same quarter last year) / usual size of that change over the last 8 quarters (at least 4)
+  quarter_change: (net profit - previous quarter) / last year's income
+  speed_up: profit_change now - profit_change one quarter earlier
+not_comparable: 3.0        # income more than 3x or less than 1/3 of last year (a merger): comparisons are missing
+clip: [0.05, 0.95]         # inputs and training returns are held inside these training percentiles
+
+target: trade return before costs minus EPI over the same days
+
+training:
+  first_test_year: 2014    # train on 2010-2013, test 2014; then add a year at a time up to 2025
+  last_test_year: 2025
+  gap_days: 20             # a training trade must have ended at least 20 trading days before the test year
+
+experiments:               # four, all reported
+  ridge: {role: main, rule: buy when the forecast is above the middle training forecast, strengths: [1, 10, 100, 1000]}
+  trees: {role: second model, rule: same as ridge, trees: 100, leaves: 4, rate: 0.03, smallest_leaf: 20}
+  buy_all: {role: comparison, rule: buy after every result}
+  big_surprise: {role: comparison, rule: buy when surprise is in the top third of all earlier surprises}
+
+slippage: [1, 2, 3]
+
+decision:                  # judged on ridge only
+  profit: the 95% range of the average return after costs minus EPI is above zero at 1x and at 2x slippage
+  adds_value: the 95% range of ridge minus buy_all is above zero at 1x slippage
+
+also_reported:
+  - link between forecast and outcome (rank correlation) with its 95% range
+  - the same link after shuffling the training returns 500 times, to show what luck looks like
+  - results by year and by company, as description only
+left_out: sector comparison, because no US-listed fund matches each Indian sector

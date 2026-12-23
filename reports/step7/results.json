@@ -1,0 +1,307 @@
+{
+ "compared_on": 1105,
+ "quarters": 48,
+ "errors": {
+  "error_har": 0.2740558185125136,
+  "error_patchtst": 0.28397237618580035,
+  "error_same_again": 0.36569851251430047
+ },
+ "gain_95": [
+  -0.009916557673286754,
+  -0.057109372967219345,
+  0.023423939466473635
+ ],
+ "gain_99": [
+  -0.009916557673286754,
+  -0.07222230757284974,
+  0.029560936987162476
+ ],
+ "patchtst_closer": 0.5583710407239819,
+ "average_actual_over_forecast": {
+  "har": 0.9508048816862374,
+  "patchtst": 1.035642981113003
+ },
+ "by_share": {
+  "EPI": {
+   "error_har": 0.3611,
+   "error_patchtst": 0.4149,
+   "error_same_again": 0.4339,
+   "days": 149
+  },
+  "HDB": {
+   "error_har": 0.2424,
+   "error_patchtst": 0.289,
+   "error_same_again": 0.3129,
+   "days": 149
+  },
+  "IBN": {
+   "error_har": 0.2282,
+   "error_patchtst": 0.2577,
+   "error_same_again": 0.3757,
+   "days": 149
+  },
+  "INFY": {
+   "error_har": 0.2774,
+   "error_patchtst": 0.2737,
+   "error_same_again": 0.4256,
+   "days": 149
+  },
+  "RDY": {
+   "error_har": 0.2486,
+   "error_patchtst": 0.2412,
+   "error_same_again": 0.4018,
+   "days": 149
+  },
+  "TTM": {
+   "error_har": 0.2683,
+   "error_patchtst": 0.237,
+   "error_same_again": 0.3324,
+   "days": 113
+  },
+  "VEDL": {
+   "error_har": 0.3526,
+   "error_patchtst": 0.2823,
+   "error_same_again": 0.3536,
+   "days": 98
+  },
+  "WIT": {
+   "error_har": 0.2393,
+   "error_patchtst": 0.264,
+   "error_same_again": 0.2775,
+   "days": 149
+  }
+ },
+ "by_year": {
+  "2014": {
+   "error_har": 0.1868,
+   "error_patchtst": 0.1732,
+   "error_same_again": 0.2399,
+   "days": 104
+  },
+  "2015": {
+   "error_har": 0.2862,
+   "error_patchtst": 0.2648,
+   "error_same_again": 0.3411,
+   "days": 104
+  },
+  "2016": {
+   "error_har": 0.2419,
+   "error_patchtst": 0.2158,
+   "error_same_again": 0.3115,
+   "days": 96
+  },
+  "2017": {
+   "error_har": 0.2286,
+   "error_patchtst": 0.1789,
+   "error_same_again": 0.2525,
+   "days": 104
+  },
+  "2018": {
+   "error_har": 0.1934,
+   "error_patchtst": 0.1698,
+   "error_same_again": 0.3051,
+   "days": 96
+  },
+  "2019": {
+   "error_har": 0.2409,
+   "error_patchtst": 0.2201,
+   "error_same_again": 0.3013,
+   "days": 104
+  },
+  "2020": {
+   "error_har": 0.7115,
+   "error_patchtst": 0.9443,
+   "error_same_again": 0.9806,
+   "days": 104
+  },
+  "2021": {
+   "error_har": 0.2662,
+   "error_patchtst": 0.1997,
+   "error_same_again": 0.399,
+   "days": 93
+  },
+  "2022": {
+   "error_har": 0.1456,
+   "error_patchtst": 0.1597,
+   "error_same_again": 0.201,
+   "days": 90
+  },
+  "2023": {
+   "error_har": 0.2498,
+   "error_patchtst": 0.2374,
+   "error_same_again": 0.2607,
+   "days": 72
+  },
+  "2024": {
+   "error_har": 0.2186,
+   "error_patchtst": 0.338,
+   "error_same_again": 0.4181,
+   "days": 78
+  },
+  "2025": {
+   "error_har": 0.2686,
+   "error_patchtst": 0.2518,
+   "error_same_again": 0.3053,
+   "days": 60
+  }
+ },
+ "patchtst_wins": false,
+ "years": {
+  "2014": {
+   "training_days": 7736,
+   "har_weights": [
+    0.068,
+    0.213,
+    0.108
+   ],
+   "epochs": [
+    3,
+    3,
+    4
+   ]
+  },
+  "2015": {
+   "training_days": 9752,
+   "har_weights": [
+    0.062,
+    0.183,
+    0.179
+   ],
+   "epochs": [
+    9,
+    7,
+    10
+   ]
+  },
+  "2016": {
+   "training_days": 11768,
+   "har_weights": [
+    0.057,
+    0.163,
+    0.233
+   ],
+   "epochs": [
+    5,
+    3,
+    3
+   ]
+  },
+  "2017": {
+   "training_days": 13784,
+   "har_weights": [
+    0.058,
+    0.16,
+    0.304
+   ],
+   "epochs": [
+    7,
+    8,
+    6
+   ]
+  },
+  "2018": {
+   "training_days": 15792,
+   "har_weights": [
+    0.061,
+    0.149,
+    0.352
+   ],
+   "epochs": [
+    5,
+    5,
+    4
+   ]
+  },
+  "2019": {
+   "training_days": 17800,
+   "har_weights": [
+    0.06,
+    0.138,
+    0.367
+   ],
+   "epochs": [
+    6,
+    4,
+    3
+   ]
+  },
+  "2020": {
+   "training_days": 19816,
+   "har_weights": [
+    0.058,
+    0.137,
+    0.385
+   ],
+   "epochs": [
+    5,
+    1,
+    3
+   ]
+  },
+  "2021": {
+   "training_days": 21840,
+   "har_weights": [
+    0.069,
+    0.187,
+    0.35
+   ],
+   "epochs": [
+    2,
+    2,
+    2
+   ]
+  },
+  "2022": {
+   "training_days": 23838,
+   "har_weights": [
+    0.07,
+    0.18,
+    0.362
+   ],
+   "epochs": [
+    5,
+    2,
+    2
+   ]
+  },
+  "2023": {
+   "training_days": 25595,
+   "har_weights": [
+    0.068,
+    0.174,
+    0.37
+   ],
+   "epochs": [
+    1,
+    2,
+    2
+   ]
+  },
+  "2024": {
+   "training_days": 27128,
+   "har_weights": [
+    0.068,
+    0.173,
+    0.398
+   ],
+   "epochs": [
+    5,
+    9,
+    7
+   ]
+  },
+  "2025": {
+   "training_days": 28640,
+   "har_weights": [
+    0.069,
+    0.171,
+    0.387
+   ],
+   "epochs": [
+    4,
+    2,
+    4
+   ]
+  }
+ }
+}

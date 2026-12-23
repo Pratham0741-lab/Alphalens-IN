@@ -1,0 +1,38 @@
+# Private or licensed: never publish
+data/
+config/local.yaml
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+.venv/
+.venv-ocr/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Model weights and logs
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.onnx
+*.log
+
+# This computer only
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

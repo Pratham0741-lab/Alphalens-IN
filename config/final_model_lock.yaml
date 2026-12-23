@@ -1,0 +1,150 @@
+# The final model and its one test. Written before the hidden results were opened.
+# final_test.py refuses to open them if any file listed below has changed, or without this file's fingerprint.
+# After the test nothing here may be changed, and there is no second test.
+model:
+  name: Step 3 ridge on six results numbers
+  how: each input is held between low and high, a missing one gets the middle, then minus middle, divided by scale, times weight; add them up with the constant;
+    buy when the sum is above buy_above
+  numbers:
+    trained_on: 390
+    first_result: '2010-01-12'
+    last_sale: '2025-08-21'
+    strength: 1000
+    low:
+      income_growth: -0.1003085624199143
+      profit_change: -0.06122708213666805
+      pretax_change: -0.07752361375175618
+      surprise: -1.5879038604799658
+      quarter_change: -0.08033516394097216
+      speed_up: -0.108404341795772
+    high:
+      income_growth: 0.31344880513033474
+      profit_change: 0.10921229181572546
+      pretax_change: 0.13436235249804407
+      surprise: 9.95684869194898
+      quarter_change: 0.08012917181151578
+      speed_up: 0.09879907851991687
+    middle:
+      income_growth: 0.12175868236093484
+      profit_change: 0.028284798662393758
+      pretax_change: 0.032969337875870273
+      surprise: 1.0196412592750297
+      quarter_change: 0.0048564801391707746
+      speed_up: 7.829999225571552e-05
+    scale:
+      income_growth: 0.10645923064642095
+      profit_change: 0.0416293500575353
+      pretax_change: 0.051690458642555864
+      surprise: 3.094186541482874
+      quarter_change: 0.035478077012389565
+      speed_up: 0.047731664566817135
+    weights:
+      income_growth: -0.00028636598727016407
+      profit_change: 0.000297646771412263
+      pretax_change: 0.0003755786187502669
+      surprise: 0.001263336528603636
+      quarter_change: -0.0005263545595111591
+      speed_up: 0.00033713427397194274
+    constant: -0.0005948012467360841
+    buy_above: -0.00046026818462140855
+settings:
+  hidden_period: results announced 2025-11-15 to 2026-11-14, both included; 16 usable results were stored apart in Step 1b
+  trade: buy the US-listed share at the first US open on a later day than the results, sell at the open 20 trading days later, 10000 dollars a trade
+  costs: config/costs.yaml, slippage 1x, 2x and 3x
+  compared_with: EPI with dividends, over the same days
+  no_retraining: the numbers above are used for the whole hidden period
+  earlier_results: a company's results announced before the hidden period may be used for its inputs, also the three of October 2025 that were left out
+    of training
+  prices: same source as before (EODHD through Firecrawl), the five shares still listed (HDB, IBN, INFY, RDY, WIT) and EPI, November 2025 to December 2026.
+    Splits and dividends are checked against the companies' own documents, and every correction is written in a file before the results are opened
+  left_out_parts: text, charts and PatchTST did not win their tests, so there is nothing to add or remove one at a time
+  failed_run: only a crash may be fixed and rerun, with the reason logged and this model unchanged
+pass_mark:
+  least_trades: 5
+  least_quarters: 3
+  rule: 'the average return of the bought trades over EPI, after costs, is above zero over the whole 95% range, at 1x and at 2x slippage, in both ways of
+    measuring the range: whole quarters redrawn together (as in Step 3), and Student''s t over single trades'
+  why_two: with 16 results the Step 3 range alone would pass 9% of the time without any edge; both together pass 2% of the time
+  if_fewer: with fewer than 5 trades or 3 quarters the verdict is "too few trades to judge"
+  what_it_can_see: a true edge of 4 points a trade would pass about 1 time in 3; about 8 points are needed to pass 4 times in 5
+  pass_means: the model did well in one fresh year. It is not proof of a profit, because Step 3 showed none on 291 results
+  fail_means: no profit was shown. It does not prove that there is no edge
+  also_reported:
+  - every trade
+  - buying after every result
+  - bought minus not bought
+  - 3x slippage
+  - Sharpe
+  - worst fall
+  - win rate
+  - turnover
+expected: a fail, because the same model lost 0.53% a trade against EPI on the visible years
+files:
+  src/alphalens/final.py: b821b2540d6c749cadcb306097149ad34d8dc26ec5ea1e98d0246a6adb57a412
+  src/alphalens/features.py: 3774991b15cf76caaddc35c240a5a9c175624ffde5aba683c2c919014092e7db
+  src/alphalens/walkforward.py: d81f9bd9ccda5291112218a8abf567233194ca8308342de15dc3a79e4ca99e77
+  src/alphalens/backtest.py: ae16b4a1217fd01a8467305e229c5c586630acf7165673d722124247e7faf185
+  src/alphalens/costs.py: 156ef77ee7ab60b95d2ca01321c43664fde490437e1a3a8de9026a704256668c
+  src/alphalens/prices.py: 978ac4ed2e512c7e4e379b5439ab2adc1d1dd7527c933c2d61303ccfa64867a4
+  src/alphalens/report.py: 0838c91411a70b4fc2cb529464347ee7e31560de2aeaca0235100b01be19a309
+  src/alphalens/holdout.py: 5a5aef07fc720fa22c0f85a7102c32af71e69b799be1f66237fd3f41dd01a1bf
+  src/alphalens/config.py: 6aeddc07f03afbcf643a12e66351d692d5e8bab99f6040505e843b7c1c26918c
+  scripts/step8/final_test.py: e1188993c19dc481024020fc9800869c3a75e1dcceec10a1dcc7b6b77ebb4187
+  config/step3.yaml: 1824a823eda77e1bad9ea1dbccbdf90b039813418d639a1d2805dda90162b4ea
+  config/costs.yaml: e5b524ca2b1a59acc2d35b7c5fcfae5ef3208e718054aed2866b4dd8251d612b
+  config/settings.yaml: 391dda6e7659bcf105739b95cb0bb6a26e5e652c5a18237917c7aa0e6d695416
+  data/interim/results_events.parquet: 9f5fcce8688ab8971e4721c4026be86cb2b44459cc97a657f869a5d0d89b39eb
+visible_results:
+  rows: 392
+  columns:
+  - cik
+  - quarter_end
+  - announced_on
+  - date_support
+  - excluded
+  - symbol
+  - sec_time_ist
+  - board_ended
+  - basis
+  - tables_agree
+  - tables_differ
+  - filings
+  - year_inferred
+  - exact
+  - revenue_ops
+  - revenue_ops_prev
+  - revenue_ops_ly
+  - pbt
+  - pbt_prev
+  - pbt_ly
+  - tax
+  - tax_prev
+  - tax_ly
+  - pat
+  - pat_prev
+  - pat_ly
+  - eps_basic
+  - eps_basic_prev
+  - eps_basic_ly
+  - pat_owners
+  - pat_owners_prev
+  - pat_owners_ly
+  - total_income
+  - total_income_prev
+  - total_income_ly
+  - pbt_before_exceptional
+  - pbt_before_exceptional_prev
+  - pbt_before_exceptional_ly
+  - exceptional
+  - exceptional_prev
+  - exceptional_ly
+  - member
+  - event_id
+  - announced_at
+  - ticker
+  - entry_date
+  - exit_date
+  - gross_return
+  - benchmark_return
+  fingerprint: 120ac5fd2343ad54989d2a1ab8726f3626da12ee87aa4bd3388fb745b56045ca
+locked_on: '2026-12-22T19:15:20+00:00'

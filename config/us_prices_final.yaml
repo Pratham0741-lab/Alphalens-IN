@@ -1,0 +1,26 @@
+# Prices for the final test. Written before the hidden results were opened. Source: EODHD through Firecrawl, 22 Dec 2026.
+# Private, non-commercial use only: never publish the price files.
+file: data/raw/eodhd_us_final/prices.json
+tickers: [HDB, IBN, INFY, RDY, WIT, EPI]
+first_day: 2025-11-03
+
+splits: {}               # none: the provider lists none, and no price step looks like one
+
+# Corrected dividends, in dollars per US share. 0 means no such dividend was paid.
+dividend_fixes:
+  INFY:
+    2026-10-09: 0        # source 0.235; only one interim dividend, Rs 26, record date 3 Nov 2026 (6-K of 23 Oct 2026)
+    2026-11-03: 0.2748   # Rs 26; missing in the source's adjusted price
+  RDY:
+    2026-07-09: 0.0834   # source 0.064; Rs 8, record date in India 10 Jul 2026 (6-K of 1 Jul 2026)
+    2026-07-24: 0        # the same dividend again
+  EPI:
+    2026-12-07: 0        # source 1.197; the fund's yearly payment went ex on 9 Dec 2026
+    2026-12-09: 1.2122   # two other sources, and the price fell 2.8% that day
+
+# Kept as the source has them, checked against the companies' 6-K filings.
+confirmed:
+  INFY: {2026-06-10: Rs 25}
+  WIT: {2026-01-27: Rs 6, 2026-07-27: Rs 2}
+  HDB: {2026-06-18: "Rs 13 a share, 3 shares per US share"}
+  IBN: {2026-08-03: "Rs 12 a share, 2 shares per US share"}

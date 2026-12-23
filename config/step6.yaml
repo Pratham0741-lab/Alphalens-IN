@@ -1,0 +1,43 @@
+# Details of Step 6 that config/steps4to7.yaml leaves open. Written before any chart model saw a price or a return.
+# train.py and run_step6.py refuse to start if this file or steps4to7.yaml changes after the first real training.
+written_on: 2026-12-22
+
+window:
+  days: 60                 # the last one is the last close before the trade opens
+  adjusted: splits and dividends inside the window are taken out, so they do not look like price falls
+  prices: (price - lowest low of the window) / (highest high - lowest low)
+  volume: split adjusted, divided by the largest of the window
+
+picture:
+  size: [224, 240]         # rows, columns
+  day: 4 columns, a body 3 wide, its wick 1 wide, 1 empty column
+  price_rows: 172          # on top; 4 empty rows; then 48 rows of volume bars
+  colours: green when the close is at or above the open, red when below, on white
+  changes: none (no flips, crops or colour changes, they would change the meaning)
+
+numbers: the same scaled open, high, low, close and volume of the same 60 days, 300 inputs, which is all a picture shows
+
+training_days: every 5th trading day of the seven shares from January 2009, whether or not in the Nifty 50; results days are only added if they fall on one
+hold: 20
+gap_days: 20
+clip: [0.05, 0.95]         # training returns are held inside these training percentiles, as in Step 3
+
+C1:
+  weights: resnet18-f37072fd.pth     # torchvision IMAGENET1K_V1
+  output: one number, last layer new, all layers trained
+  loss: squared error on scaled returns
+  optimiser: {name: AdamW, rate: 0.0001, weight_decay: 0.01}
+  batch: 64
+  most_epochs: 10
+  epochs: train on all but the last 252 training days (with the same 20 day gap), take the epoch with the lowest error on those
+    252 days, then start again and train on all training days for that many epochs; done for every year and seed
+  seeds: [0, 1, 2]                   # their forecasts are averaged
+
+C2: {trees: 200, leaves: 15, rate: 0.03, smallest_leaf: 50}
+
+cutoff: middle forecast over that year's training pictures (same rule for C1 and C2)
+
+compared_on: the 291 test results of 2014 to 2025
+win: at 1x slippage, 99% ranges of both (average return over EPI of trades bought by C1 - by C2) and (by C1 - buying after every result) above zero
+also_reported: [2x and 3x slippage, 95% ranges, C2 minus buying after every result, rank link of each forecast with the outcome,
+  the same link on every 5th day of the test years, chosen epochs, returns by year]

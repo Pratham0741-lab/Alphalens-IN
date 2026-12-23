@@ -1,0 +1,19 @@
+limits:
+  vram_target_gb: 6.0      # aim for this
+  vram_hard_gb: 7.5        # a model fails its check above this
+  ram_gb: 16.0
+  disk_gb: 40.0
+
+trade:
+  hold_days: 20            # trading days, entry at the next open
+
+# Results ANNOUNCED in this window (both dates included) are hidden until Step 8.
+holdout:
+  start: 2025-11-15
+  end: 2026-11-14
+
+paths:
+  events: data/events       # visible events
+  holdout: data/holdout     # hidden events, stored apart
+  final_lock: config/final_model_lock.yaml   # written in Step 8, before the final test
+  holdout_receipt: reports/final/holdout_opened.json

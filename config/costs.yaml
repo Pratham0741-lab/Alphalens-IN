@@ -1,0 +1,52 @@
+# US trading costs. Sources read 22 Dec 2026. Rates apply from the date shown until the next one.
+
+sec_fee_per_million:     # on sales. SEC Section 31 fee rate advisories, sec.gov/rules-regulations/fee-rate-advisories
+  2010-01-15: 12.70
+  2010-04-01: 16.90
+  2011-01-21: 19.20      # start date also in FINRA Information Notice 1/6/11
+  2012-02-21: 18.00
+  2012-04-01: 22.40
+  2013-05-25: 17.40
+  2014-03-18: 22.10
+  2015-02-14: 18.40
+  2016-02-16: 21.80
+  2017-07-04: 23.10
+  2018-05-22: 13.00
+  2019-04-16: 20.70
+  2020-02-18: 22.10
+  2021-02-25: 5.10
+  2022-05-14: 22.90
+  2023-02-27: 8.00
+  2024-05-22: 27.80
+  2025-05-14: 0.00
+  2026-04-04: 20.60
+
+finra_fee_per_share:     # on sales: [rate, most per trade]. FINRA Trading Activity Fee
+  2010-01-01: [0.000075, 3.75]   # Regulatory Notice 11-27 (rate before 1 Jul 2011)
+  2011-07-01: [0.000090, 4.50]   # Regulatory Notice 11-27
+  2012-03-01: [0.000095, 4.75]   # SEC release 34-67242
+  2012-07-01: [0.000119, 5.95]   # SEC release 34-67242, Regulatory Notice 12-31
+  2022-01-01: [0.000130, 6.49]   # SR-FINRA-2020-032
+  2023-01-01: [0.000145, 7.27]   # SR-FINRA-2020-032
+  2024-01-01: [0.000166, 8.30]   # SR-FINRA-2020-032
+  2026-01-01: [0.000195, 9.79]   # rate: SEC release 34-101696; most per trade: secondary source
+  2026-10-01: [0.0, 0.0]         # paused until 31 Dec 2026, SEC release 34-106409
+
+# Interactive Brokers, IBKR Pro Fixed, US shares. Today's price is used for every year.
+commission:
+  per_share: 0.005
+  minimum: 1.00
+  most_of_value: 0.01    # never above 1% of the trade; this wins over the minimum
+
+# Depositary's yearly fee per US share. The annual reports show $0.01 to $0.05; the highest is
+# used for every company, charged for the days held.
+depositary_fee_per_year: 0.05
+
+# Assumption, not a published figure. Paid on each side, times 1, 2 or 3.
+slippage:
+  cents: 0.01            # at least one cent a share
+  of_price: 0.0010       # or 0.10% of the price, if larger
+
+trade_size: 10000        # dollars per trade
+start_cash: 100000
+slots: 10                # at most this many trades open, each getting 1/10 of the account

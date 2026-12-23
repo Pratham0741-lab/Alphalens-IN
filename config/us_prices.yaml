@@ -1,0 +1,54 @@
+# US-listed shares used for prices. Source: EODHD through Firecrawl, 22 Dec 2026.
+# Private, non-commercial use only: never publish the price files.
+files: [data/raw/eodhd_us_test/test.json, data/raw/eodhd_us/prices.json]
+benchmark: EPI          # WisdomTree India Earnings Fund, in dollars
+
+tickers:                # company code in the results table -> US code
+  INFY: INFY
+  WIPRO: WIT
+  HDFCBANK: HDB
+  ICICIBANK: IBN
+  DRREDDY: RDY
+  TATAMOTORS: TTM
+  STER: VEDL            # Sterlite's history is kept under Vedanta's code
+  VEDL: VEDL
+
+# New shares per old share, on the first day the price reflects it.
+splits:
+  INFY: {2014-12-08: 2, 2015-06-25: 2, 2018-09-12: 2}
+  WIT: {2010-06-23: 1.6666667, 2017-06-22: 2, 2019-03-15: 1.3333333, 2024-12-11: 2}
+  HDB: {2011-07-25: 5, 2019-09-26: 2, 2025-09-08: 2}
+  IBN: {2014-12-09: 5, 2017-06-19: 1.1}
+  RDY: {2024-11-05: 5}
+  VEDL: {2013-09-09: 0.6}      # 3 Sesa Sterlite shares for 5 Sterlite shares
+
+# Dividends are worked out from the provider's adjusted price. These entries were wrong
+# and are replaced, in dollars per US share. 0 means no such dividend was paid.
+dividend_fixes:
+  INFY:
+    2014-10-16: 0        # source 3.92; annual report: $1.21 for the year, already covered
+  WIT:
+    2014-07-24: 0        # source 0.437; only one Rs 5 dividend, on 25 Jul
+    2014-07-28: 0        # source 0.437; same
+    2020-01-24: 0.014    # source 0.028; Rs 1
+    2022-04-05: 0.066    # source 0.117; Rs 5
+    2023-01-24: 0.012    # source 0.245; Rs 1
+    2024-01-23: 0.012    # source 0.021; Rs 1
+  HDB:
+    2014-06-03: 0        # source 1.318; only Rs 6.85 a share, on 26 Jun
+    2021-06-28: 0.262    # source 0.429; Rs 6.50 a share, 3 shares per US share
+    2021-07-20: 0        # source 0.262; the same dividend again
+  IBN:
+    2015-06-11: 0        # the 3 Jun dividend again; Rs 5 a share
+    2018-07-23: 0        # the 24 Aug dividend again; Rs 1.50 a share
+  RDY:
+    2020-07-10: 0.330    # source 1.652; Rs 25, wrongly multiplied by the 2024 split
+    2021-07-08: 0        # source 1.423; Rs 25 was paid once, on 9 Jul
+    2021-07-30: 0        # source 1.682; same
+    2022-07-08: 0.387    # source 1.935; Rs 30, wrongly multiplied by 5
+    2022-08-01: 0        # the 8 Jul dividend again
+    2023-07-28: 0        # the 7 Jul dividend again; Rs 40
+    2024-07-15: 0.479    # source 2.396; Rs 40, wrongly multiplied by 5
+    2024-07-30: 0        # the 15 Jul dividend again
+  TTM:
+    2014-08-01: 0        # the 17 Jul dividend again; Rs 2
